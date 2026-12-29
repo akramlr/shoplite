@@ -5,6 +5,7 @@ import authReducer from "../features/auth/authSlice";
 import ordersReducer from "../features/orders/ordersSlice";
 import favoritesReducer from "../features/favorites/favoritesSlice";
 import uiReducer from "../features/ui/uiSlice";
+import { productsApi } from "../features/products/productsApi";
 
 const CLE = "shoplite";
 
@@ -48,7 +49,10 @@ export const store = configureStore({
     orders: ordersReducer,
     favorites: favoritesReducer,
     ui: uiReducer,
+    [productsApi.reducerPath]: productsApi.reducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(productsApi.middleware),
   preloadedState: chargerEtat(),
 });
 

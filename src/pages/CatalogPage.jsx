@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button, EmptyState, ErrorMessage, Pagination } from "../components/ui";
 import ProductFilters from "../features/products/ProductFilters";
 import ProductGrid from "../features/products/ProductGrid";
 import SortSelect from "../features/products/SortSelect";
-import { PAR_PAGE, fetchProduits } from "../features/products/productsSlice";
+import { PAR_PAGE } from "../features/products/productsSlice";
+import { useGetProduitsQuery } from "../features/products/productsApi";
 import { usePageTitle } from "../utils/usePageTitle";
 import styles from "./Pages.module.css";
 
@@ -13,8 +13,6 @@ export default function CatalogPage() {
   usePageTitle("Catalogue");
   const [params, setParams] = useSearchParams();
   const [filtresMobiles, setFiltresMobiles] = useState(false);
-  const dispatch = useDispatch();
-  const { items, total, statut, erreur } = useSelector((state) => state.products);
 
   const q = params.get("q") ?? "";
   const cat = params.get("cat") ?? "";
@@ -25,12 +23,19 @@ export default function CatalogPage() {
   const tri = params.get("tri") ?? "";
   const page = Math.max(1, Number(params.get("page") ?? 1));
 
-  useEffect(() => {
-    const promesse = dispatch(
-      fetchProduits({ q, cat, prixMin, prixMax, noteMin, enStock, tri, page })
-    );
-    return () => promesse.abort();
-  }, [dispatch, q, cat, prixMin, prixMax, noteMin, enStock, tri, page]);
+  const { data, isFetching, isError, error, refetch } = useGetProduitsQuery({
+    q,
+    cat,
+    prixMin,
+    prixMax,
+    noteMin,
+    enStock,
+    tri,
+    page,
+  });
+
+  const items = data?.items ?? [];
+  const total = data?.total ?? 0;
 
   useEffect(() => {
     if (!filtresMobiles) return;
@@ -85,7 +90,7 @@ export default function CatalogPage() {
           <div className={styles.catalogToolbar}>
             <div>
               <h1 className={styles.pageTitle} style={{ fontSize: "var(--text-xl)" }}>
-                {statut === "loading" ? "Chargement…" : `${total} produit${total > 1 ? "s" : ""}`}
+                {isFetching ? "Chargement…" : `${total} produit${total > 1 ? "s" : ""}`}
               </h1>
             </div>
             <div className={styles.toolbarRight}>
@@ -100,16 +105,12 @@ export default function CatalogPage() {
             </div>
           </div>
 
-          {statut === "failed" ? (
+          {isError ? (
             <ErrorMessage
-              message={erreur}
-              onRetry={() =>
-                dispatch(
-                  fetchProduits({ q, cat, prixMin, prixMax, noteMin, enStock, tri, page })
-                )
-              }
+              message={error?.error ?? "Impossible de charger les produits."}
+              onRetry={refetch}
             />
-          ) : statut === "succeeded" && items.length === 0 ? (
+          ) : !isFetching && items.length === 0 ? (
             <EmptyState
               icone="🔍"
               titre="Aucun produit ne correspond"
@@ -124,7 +125,7 @@ export default function CatalogPage() {
             <>
               <ProductGrid
                 produits={items}
-                chargement={statut === "loading" || statut === "idle"}
+                chargement={isFetching}
                 skeletonCount={12}
                 variant="catalog"
               />
