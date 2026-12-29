@@ -1,0 +1,29 @@
+.price {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sm {
+  font-size: var(--text-sm);
+}
+
+.md {
+  font-size: var(--text-base);
+}
+
+.lg {
+  font-size: var(--text-2xl);
+}
+
+.barre {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.neutral {
+  color: var(--color-text);
+  font-weight: 600;
+}
