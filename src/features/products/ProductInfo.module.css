@@ -1,0 +1,89 @@
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-3xl);
+  }
+}
+
+.stockOk {
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.stockLow {
+  color: var(--color-warning);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.stockOut {
+  color: var(--color-alert);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.favBtn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favBtn:hover {
+  border-color: var(--color-alert);
+  color: var(--color-alert);
+}
+
+.favActive {
+  color: var(--color-alert);
+  border-color: var(--color-alert);
+  background-color: var(--color-alert-soft);
+}
+
+.notePanier {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.descSection {
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.descHeading {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.descText {
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
