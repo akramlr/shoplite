@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+Tp5.pdf
+.DS_Store
+Thumbs.db
